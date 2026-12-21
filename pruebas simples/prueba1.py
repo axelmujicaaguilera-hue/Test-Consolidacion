@@ -15,11 +15,12 @@ driver = webdriver.Chrome() # se establece en que navegador se va a abrir
 wait = WebDriverWait(driver, 10)
 
 #FUNCIONES
+
 #autentificar con correo electronico 
 def autentificacion (correo):
-    primer_pagina = driver.current_window_handle#toma el id de la pagina actual
+    primer_pagina = driver.current_window_handle #toma el id de la pagina actual
     clic ('//*[@id="kc-mfa-method-form"]/div[1]/button[1]/span[1]')
-    driver.switch_to.new_window ('tab')#nueva pestaña tab=pestaña window =vwentamna
+    driver.switch_to.new_window ('tab') #nueva pestaña tab=pestaña window =vwentamna
     driver.get('https://dv-fake-mail.snic.secihti.mx/') #indicamos que direccion tiene la pagina
     clic(f'//div[@title="{correo}"]')
     codigo = texto('//*[@id="content-tabpanel-html"]/div/div/p[3]')
